@@ -11,14 +11,29 @@ body{overflow-wrap:anywhere}header{background:var(--paper);position:relative;z-i
 @media(max-width:850px){.stage{padding-block:48px}.stage .pair{gap:40px}.garden .hero img{aspect-ratio:3/2}nav{font-size:13px;gap:12px}header{padding-inline:4%}.days{gap:9px}.tile{font-size:5vw}.garden .hero h1{font-size:13vw}.stage h1{font-size:11vw}.stage .row{gap:14px}.stage button{font-size:14px}.pair{gap:26px}}
 @media(prefers-reduced-motion:no-preference){.hero h1,.stage h1,.spot h2{animation:enter .7s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(22px)}}.stage svg path{transition:fill .45s}.tile{transition:transform .18s}article{transition:transform .25s}.grid article:hover{transform:translateY(-7px)}}
 @media print{header,footer,button,.btn,.days,.screen{display:none!important}.pair{display:block}section{padding:8px}body,aside{background:white!important;color:black!important}}
-</style></head>
+</style><link rel="stylesheet" href="experience.css?v=4"></head>
 <body class="roof"><header><a class="brand" href="roofing.html">APEX / ROOFING</a><nav><a href="roofing.html">Home</a><a href="roofing-studio.html">Roof simulator</a><a href="roofing-plan.html" aria-current="page">Estimate</a><a href="roofing-review.html">Inspection brief</a></nav></header>
-<main><section id="plan"><p class="tag">Interactive demo / USD</p><h1>Replacement budget</h1><div class="pair"><form id="form"><label>Roof surface (sq ft)<input id="area" type="number" min="100" max="50000" required value="1800"></label><label>Roof covering<select id="service"><option value="5">Asphalt shingles</option><option value="10">Standing seam metal</option><option value="14">Clay tile</option></select></label><label>Existing roof<select id="remove"><option value="1.5">Remove old roof</option><option value="0">No removal</option></select></label><label>Access<select id="access"><option value="0">Standard</option><option value="10">Restricted (+10%)</option></select></label>
+<main><section id="plan"><p class="tag">Interactive demo / USD</p><div class="flow" style="--step:66.66666666666667%">02 / 03 · Estimate</div><h1>Replacement budget</h1><div class="pair"><form id="form"><label>Roof surface (sq ft)<input id="area" type="number" min="100" max="50000" required value="1800"></label><label>Roof covering<select id="service"><option value="5">Asphalt shingles</option><option value="10">Standing seam metal</option><option value="14">Clay tile</option></select></label><label>Existing roof<select id="remove"><option value="1.5">Remove old roof</option><option value="0">No removal</option></select></label><label>Access<select id="access"><option value="0">Standard</option><option value="10">Restricted (+10%)</option></select></label>
  <label class="wide">Preferred date (optional)<input type="date" id="date"></label><label class="wide">Notes<textarea id="notes" maxlength="500"></textarea></label></form>
- <aside><p id="chosen"></p><small>Estimated replacement</small><output id="total" aria-live="polite"></output><p id="detail"></p>
+ <aside><div class="preview"><svg viewBox="0 0 620 465" role="img" aria-label="Illustrated modern house with a customisable pitched roof">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#728b9b"/><stop offset="1" stop-color="#ffdaaa"/></linearGradient>
+<pattern id="m0" patternUnits="userSpaceOnUse" width="34" height="18"><path d="M0 0H34M0 9H34M17 0V9M0 9V18" stroke="#0006" stroke-width="2"/></pattern>
+<pattern id="m1" patternUnits="userSpaceOnUse" width="28" height="40" patternTransform="skewX(34)"><path d="M0 0V40" stroke="#fff7" stroke-width="5"/></pattern>
+<pattern id="m2" patternUnits="userSpaceOnUse" width="16" height="16"><path d="M0 0V10Q8 20 16 10V0" stroke="#3115" fill="none" stroke-width="2"/></pattern>
+<pattern id="wood" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b57846"/><path d="M0 0V10" stroke="#69422e" stroke-width="3"/></pattern></defs>
+<rect width="620" height="465" fill="url(#sky)"/><circle cx="493" cy="95" r="57" fill="#ffe4a5"/>
+<path d="M0 230L98 118 204 190 309 90 455 215 620 117V405H0" fill="#657a73"/><path d="M0 275Q90 150 280 270T620 222V465H0" fill="#354f47"/>
+<path d="M0 380H620V465H0" fill="#172f2e"/><path d="M225 385H310L410 465H129" fill="#948775"/>
+<path d="M68 257L182 113 293 257H558V386H68" fill="#f3e6d1"/><path d="M292 245H560V386H292" fill="url(#wood)"/>
+<path d="M183 111H445L578 265H295Z" id="surface" fill="#404957"/><path id="grain" d="M183 111H445L578 265H295Z" fill="url(#m0)"/>
+<path d="M51 270L182 109 298 267H579" fill="none" stroke="#1a2532" stroke-width="12"/>
+<path d="M110 252L182 164 246 252Z" fill="#2e4652"/><path d="M182 165V255" stroke="#eee" stroke-width="5"/>
+<path d="M100 286H207V363H100ZM238 283H284V386H238ZM326 290H529V365H326Z" fill="#263b44" stroke="#16242a" stroke-width="7"/>
+<path d="M153 285V364M389 290V365M463 290V365" stroke="#111e26" stroke-width="6"/><path d="M246 331H252" stroke="#ffd394" stroke-width="5"/>
+<path d="M0 408Q61 319 170 398L171 424H0M420 420Q560 327 620 390V435H420" fill="#567042"/></svg></div><p id="chosen"></p><small>Estimated replacement</small><output id="total" aria-live="polite"></output><p id="detail"></p>
  <p><small>Sample prices only. This planner saves a local file and does not send a request or reserve a date.</small></p>
  <div class="row"><button id="save">Save plan ↓</button><button id="copy" class="plain">Copy plan</button></div><small id="status" role="status"></small><a id="next" class="btn" href="roofing-review.html">Review & choose a date →</a><a href="roofing-studio.html">← Edit roof simulator</a></aside></div></section><section class="pair"><h2>Before you start</h2><div><details><summary>Which area should I enter?</summary><p>Use the roof surface listed in an existing survey or contractor report. Floor area alone does not account for slope or overhangs.</p></details><details><summary>What should an inspection confirm?</summary><p>Ask about the condition of the deck, flashing and ventilation, plus any permits or repairs outside this estimate.</p></details></div></section></main>
-<footer>Fictional concept by Kanni · Illustrative photography · No real bookings<a href="index.html#work">Kanni Studio ↗</a></footer>
+<footer>Fictional concept by Kanni · Illustrative photography · No real bookings<a href="index.html#work">Kanni Studio ↗</a><button class="motion" type="button">Pause motion</button></footer>
 <script>
 const $=id=>document.getElementById(id),form=$('form'),value=id=>$(id).value,num=id=>Number(value(id));
 function download(text,name){
@@ -78,4 +93,4 @@ refresh();
 const choice=new URLSearchParams(location.search).get('service');
 if([...$('service').options].some(o=>o.value===choice)){$('service').value=choice;history.replaceState(null,'',location.pathname)}
 $('chosen').textContent=extra();$('next').onclick=e=>{if(!form.reportValidity())e.preventDefault()};refresh()
-</script></body></html>
+</script><script src="experience.js?v=4"></script></body></html>
