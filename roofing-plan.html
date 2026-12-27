@@ -11,8 +11,8 @@ body{overflow-wrap:anywhere}header{background:var(--paper);position:relative;z-i
 @media(max-width:850px){.stage{padding-block:48px}.stage .pair{gap:40px}.garden .hero img{aspect-ratio:3/2}nav{font-size:13px;gap:12px}header{padding-inline:4%}.days{gap:9px}.tile{font-size:5vw}.garden .hero h1{font-size:13vw}.stage h1{font-size:11vw}.stage .row{gap:14px}.stage button{font-size:14px}.pair{gap:26px}}
 @media(prefers-reduced-motion:no-preference){.hero h1,.stage h1,.spot h2{animation:enter .7s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(22px)}}.stage svg path{transition:fill .45s}.tile{transition:transform .18s}article{transition:transform .25s}.grid article:hover{transform:translateY(-7px)}}
 @media print{header,footer,button,.btn,.days,.screen{display:none!important}.pair{display:block}section{padding:8px}body,aside{background:white!important;color:black!important}}
-</style><link rel="stylesheet" href="experience.css?v=4"></head>
-<body class="roof"><header><a class="brand" href="roofing.html">APEX / ROOFING</a><nav><a href="roofing.html">Home</a><a href="roofing-studio.html">Roof simulator</a><a href="roofing-plan.html" aria-current="page">Estimate</a><a href="roofing-review.html">Inspection brief</a></nav></header>
+</style><link rel="stylesheet" href="experience.css?v=4"><link rel="stylesheet" href="guides.css?v=5"></head>
+<body class="roof"><header><a class="brand" href="roofing.html">APEX / ROOFING</a><nav><a href="roofing.html">Home</a><a href="roofing-services.html">Materials</a><a href="roofing-examples.html">Project costs</a><a href="roofing-guide.html">Inspection guide</a><a href="roofing-studio.html">Roof simulator</a><a href="roofing-plan.html" aria-current="page">Estimate</a><a href="roofing-review.html">Inspection brief</a></nav></header>
 <main><section id="plan"><p class="tag">Interactive demo / USD</p><div class="flow" style="--step:66.66666666666667%">02 / 03 · Estimate</div><h1>Replacement budget</h1><div class="pair"><form id="form"><label>Roof surface (sq ft)<input id="area" type="number" min="100" max="50000" required value="1800"></label><label>Roof covering<select id="service"><option value="5">Asphalt shingles</option><option value="10">Standing seam metal</option><option value="14">Clay tile</option></select></label><label>Existing roof<select id="remove"><option value="1.5">Remove old roof</option><option value="0">No removal</option></select></label><label>Access<select id="access"><option value="0">Standard</option><option value="10">Restricted (+10%)</option></select></label>
  <label class="wide">Preferred date (optional)<input type="date" id="date"></label><label class="wide">Notes<textarea id="notes" maxlength="500"></textarea></label></form>
  <aside><div class="preview"><svg viewBox="0 0 620 465" role="img" aria-label="Illustrated modern house with a customisable pitched roof">
@@ -32,8 +32,8 @@ body{overflow-wrap:anywhere}header{background:var(--paper);position:relative;z-i
 <path d="M153 285V364M389 290V365M463 290V365" stroke="#111e26" stroke-width="6"/><path d="M246 331H252" stroke="#ffd394" stroke-width="5"/>
 <path d="M0 408Q61 319 170 398L171 424H0M420 420Q560 327 620 390V435H420" fill="#567042"/></svg></div><p id="chosen"></p><small>Estimated replacement</small><output id="total" aria-live="polite"></output><p id="detail"></p>
  <p><small>Sample prices only. This planner saves a local file and does not send a request or reserve a date.</small></p>
- <div class="row"><button id="save">Save plan ↓</button><button id="copy" class="plain">Copy plan</button></div><small id="status" role="status"></small><a id="next" class="btn" href="roofing-review.html">Review & choose a date →</a><a href="roofing-studio.html">← Edit roof simulator</a></aside></div></section><section class="pair"><h2>Before you start</h2><div><details><summary>Which area should I enter?</summary><p>Use the roof surface listed in an existing survey or contractor report. Floor area alone does not account for slope or overhangs.</p></details><details><summary>What should an inspection confirm?</summary><p>Ask about the condition of the deck, flashing and ventilation, plus any permits or repairs outside this estimate.</p></details></div></section></main>
-<footer>Fictional concept by Kanni · Illustrative photography · No real bookings<a href="index.html#work">Kanni Studio ↗</a><button class="motion" type="button">Pause motion</button></footer>
+ <div class="row"><button id="save">Save plan ↓</button><button id="copy" class="plain">Copy plan</button></div><small id="status" role="status"></small><a id="next" class="btn" href="roofing-review.html">Review & choose a date →</a><a href="roofing-studio.html">← Edit roof simulator</a></aside></div></section><section class="chapter pair"><div><p class="tag">Side by side / USD</p><h2>Compare your options</h2><p>Keep your measurements and preferences fixed. Choose any row to update the estimate above.</p><a href="#plan">Return to your estimate ↑</a></div><div class="compare" id="compare"></div></section><section class="pair"><h2>Before you start</h2><div><details><summary>Which area should I enter?</summary><p>Use the roof surface listed in an existing survey or contractor report. Floor area alone does not account for slope or overhangs.</p></details><details><summary>What should an inspection confirm?</summary><p>Ask about the condition of the deck, flashing and ventilation, plus any permits or repairs outside this estimate.</p></details></div></section></main>
+<nav class="directory" aria-label="More from Apex Roofing"><b>Apex Roofing</b><a href="roofing-services.html">Materials</a><a href="roofing-examples.html">Project costs</a><a href="roofing-guide.html">Inspection guide</a><a href="roofing-studio.html">Roof simulator</a><a href="roofing-plan.html">Plan costs</a></nav><footer>Fictional concept by Kanni · Illustrative photography · No real bookings<a href="index.html#work">Kanni Studio ↗</a><button class="motion" type="button">Pause motion</button></footer>
 <script>
 const $=id=>document.getElementById(id),form=$('form'),value=id=>$(id).value,num=id=>Number(value(id));
 function download(text,name){
@@ -54,6 +54,13 @@ try{Object.assign(state,JSON.parse(sessionStorage.getItem(key)||'{}'))}catch{}
 function syncPlot(){
  const count=state.plot.filter(Boolean).length;
  $('share').replaceChildren(new Option(count+' / 24 squares',String(count/24*100)));
+}
+const sample=new URLSearchParams(location.search).get('example');
+if(['0','1','2'].includes(sample)){
+ const settings=[{"area": 1200, "service": 5, "remove": 1.5, "access": 0}, {"area": 1800, "service": 10, "remove": 1.5, "access": 10}, {"area": 2400, "service": 14, "remove": 0, "access": 0}][Number(sample)];
+ if(settings.plot){state.plot=Array.from(settings.plot,Number);delete settings.plot}
+ Object.assign(state.fields,settings);
+ history.replaceState(null,'',location.pathname)
 }
 if($('share'))syncPlot();
 for(const e of form.elements)if(e.id!=='share'&&state.fields[e.id]!==undefined)e.value=state.fields[e.id];
@@ -90,7 +97,29 @@ $('save').onclick=()=>{if(form.reportValidity())download(summary(),'project-plan
 $('copy').onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(summary());$('status').textContent='Plan copied.'}catch{$('status').textContent='Clipboard unavailable. Use Save plan.'}};
 refresh();
 
-const choice=new URLSearchParams(location.search).get('service');
+if(sample!==null)saveState();const choice=new URLSearchParams(location.search).get('service');
 if([...$('service').options].some(o=>o.value===choice)){$('service').value=choice;history.replaceState(null,'',location.pathname)}
 $('chosen').textContent=extra();$('next').onclick=e=>{if(!form.reportValidity())e.preventDefault()};refresh()
+
+const compare=$('compare'),sel=$('service');
+const rows=Array.from(sel.options,(option,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span></span><b></b><i aria-hidden="true"></i><small></small>';
+ b.firstChild.textContent=option.text;
+ b.onclick=()=>{sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}))};
+ compare.append(b);return b
+});
+function updateRows(){
+ const current=sel.selectedIndex;
+ const costs=rows.map((_,i)=>{sel.selectedIndex=i;return estimate()[0]});sel.selectedIndex=current;
+ const valid=form.checkValidity();
+ rows.forEach((b,i)=>{
+ const diff=costs[i]-costs[current];b.disabled=!valid;
+ b.setAttribute('aria-pressed',i===current);
+ b.querySelector('b').textContent=valid?money(costs[i]):'—';
+ b.querySelector('i').style.width=(valid?100*costs[i]/Math.max(...costs,1):0)+'%';
+ b.lastChild.textContent=!valid?'Check inputs above':i===current?'Selected':diff===0?'Same price':money(Math.abs(diff))+(diff>0?' more':' less');
+ })
+}
+form.addEventListener('input',updateRows);updateRows();
 </script><script src="experience.js?v=4"></script></body></html>
